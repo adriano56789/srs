@@ -3785,7 +3785,9 @@ SrsRtcSSRCGenerator *SrsRtcSSRCGenerator::instance()
 uint32_t SrsRtcSSRCGenerator::generate_ssrc()
 {
     if (!ssrc_num_) {
-        ssrc_num_ = ::getpid() * 10000 + ::getpid() * 100 + ::getpid();
+        // Seed do SSRC a partir do PID, multiplicado por um primo para não
+        // bater com os SSRCs dos tracks de áudio/vídeo do publicador.
+        ssrc_num_ = static_cast<uint32_t>(::getpid()) * 1000003u;
     }
 
     return ++ssrc_num_;
